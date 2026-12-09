@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Prime Access | Exclusive Rewards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 80% 10%, #0a0c1a, #02040f);
+      font-family: 'Inter', system-ui, sans-serif;
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+    }
+
+    .main-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .content-area {
+      flex: 3;
+      min-width: 250px;
+    }
+
+    .level-sidebar {
+      flex: 0.9;
+      min-width: 200px;
+      position: sticky;
+      top: 2rem;
+      align-self: flex-start;
+      background: rgba(15, 20, 35, 0.75);
+      backdrop-filter: blur(16px);
+      border-radius: 2rem;
+      padding: 1.5rem 1rem;
+      border: 1px solid rgba(251, 146, 60, 0.5);
+      height: fit-content;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .level-sidebar h3 {
+      color: #ffd6a5;
+      font-size: 1.2rem;
+      text-align: center;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .level-sidebar h3 i {
+      color: #fb923c;
+    }
+
+    .triggers-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .level-btn {
+      background: linear-gradient(105deg, #1a1e32, #11152a);
+      border: 1px solid #fb923c;
+      border-radius: 60px;
+      padding: 8px 0;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.75rem;
+      color: #ffdead;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .level-btn i {
+      font-size: 0.75rem;
+      color: #fb923c;
+    }
+
+    .level-btn:hover {
+      background: linear-gradient(105deg, #2a2f4a, #1a1f38);
+      border-color: #f97316;
+      transform: translateY(-2px);
+    }
+
+    .level-btn.active {
+      background: linear-gradient(105deg, #ea580c, #c2410c);
+      border-color: #fdba74;
+      color: white;
+    }
+
+    .level-btn.active i {
+      color: #fff0e0;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      cursor: pointer;
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fb923c, #f97316, #fdba74);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      justify-content: center;
+    }
+
+    .hero h1 i {
+      background: none;
+      -webkit-text-fill-color: #fb923c;
+      font-size: 2rem;
+    }
+
+    @media (max-width: 550px) {
+      .hero h1 {
+        font-size: 1.4rem;
+        gap: 8px;
+      }
+      .hero h1 i {
+        font-size: 1.3rem;
+      }
+    }
+    @media (max-width: 400px) {
+      .hero h1 {
+        font-size: 1.2rem;
+        gap: 6px;
+      }
+      .hero h1 i {
+        font-size: 1.1rem;
+      }
+    }
+
+    .stats-card {
+      background: rgba(10, 14, 30, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      padding: 1rem 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 2rem;
+      margin-bottom: 0;
+      border: 1px solid rgba(249, 115, 22, 0.4);
+    }
+
+    .total-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fcd9b6;
+      font-weight: 600;
+    }
+
+    .total-box i {
+      font-size: 2rem;
+      color: #fb923c;
+    }
+
+    .total-number {
+      background: #0a0e20;
+      padding: 6px 20px;
+      border-radius: 50px;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fb923c;
+      font-family: monospace;
+      letter-spacing: 2px;
+      border: 1px solid #f97316;
+    }
+
+    .legend {
+      display: flex;
+      gap: 20px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #2d3a5e;
+    }
+
+    .dot.active {
+      background: #10b981;
+      box-shadow: 0 0 6px #34d399;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 1.5rem 0 1rem 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid rgba(249, 115, 22, 0.5);
+    }
+
+    .section-title i {
+      font-size: 1.5rem;
+      color: #fb923c;
+    }
+
+    .section-title h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fee3c0;
+    }
+
+    .badge {
+      background: #f97316;
+      padding: 2px 12px;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #0a0a1a;
+    }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      max-height: 50vh;
+      overflow-y: auto;
+      padding-right: 8px;
+    }
+
+    .btn-grid::-webkit-scrollbar {
+      width: 6px;
+    }
+    .btn-grid::-webkit-scrollbar-track {
+      background: #1e253e;
+      border-radius: 10px;
+    }
+    .btn-grid::-webkit-scrollbar-thumb {
+      background: #fb923c;
+      border-radius: 10px;
+    }
+
+    .offer-btn {
+      background: linear-gradient(105deg, #13182e, #0c1022);
+      border: 1px solid #3b3f66;
+      border-radius: 60px;
+      padding: 12px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      color: #e2e8f0;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .offer-btn:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(105deg, #1c2340, #12172e);
+      border-color: #fb923c;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.4);
+    }
+
+    .offer-btn.disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      pointer-events: none;
+      background: linear-gradient(105deg, #1a2a1a, #0f1f0f);
+      border-color: #4a6a4a;
+      transform: none;
+    }
+
+    .btn-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .btn-left i {
+      font-size: 1.2rem;
+      color: #fb923c;
+      min-width: 28px;
+      text-align: center;
+    }
+    .btn-left span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .click-count {
+      background: #00000055;
+      border-radius: 40px;
+      padding: 3px 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #fdba74;
+      border: 0.5px solid #fb923c;
+      font-family: monospace;
+    }
+    .offer-btn.clicked {
+      background: linear-gradient(105deg, #0f3b2a, #0a261c);
+      border-color: #10b981;
+    }
+    .offer-btn.clicked .click-count {
+      background: #064e3b;
+      color: #facc15;
+    }
+
+    .reset-btn {
+      background: rgba(249, 115, 22, 0.15);
+      border: 1px solid #f97316;
+      border-radius: 50px;
+      padding: 6px 18px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #fdba74;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .reset-btn:hover {
+      background: #f9731630;
+      color: #ffffff;
+      border-color: #fb923c;
+    }
+
+    footer {
+      margin-top: 1.5rem;
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    @media (max-width: 850px) {
+      .hero h1 { cursor: pointer; }
+      .main-container { flex-direction: column; }
+      .level-sidebar { display: none; }
+      .mobile-tier-bar {
+        display: block;
+        background: rgba(15, 20, 35, 0.85);
+        backdrop-filter: blur(16px);
+        border-radius: 1.5rem;
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(251, 146, 60, 0.5);
+      }
+      .mobile-tier-bar h3 {
+        color: #ffd6a5;
+        font-size: 1rem;
+        text-align: center;
+        margin-bottom: 0.8rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .mobile-triggers {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+      }
+      .mobile-tier-btn {
+        background: linear-gradient(105deg, #1a1e32, #11152a);
+        border: 1px solid #fb923c;
+        border-radius: 60px;
+        padding: 6px 0;
+        font-weight: 700;
+        font-size: 0.65rem;
+        color: #ffdead;
+        cursor: pointer;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+      }
+      .mobile-tier-btn i { font-size: 0.65rem; color: #fb923c; }
+      .mobile-tier-btn.active {
+        background: linear-gradient(105deg, #ea580c, #c2410c);
+        border-color: #fdba74;
+        color: white;
+      }
+      .btn-grid { max-height: 45vh; }
+      .stats-card { margin-top: 1.5rem; }
+    }
+    @media (min-width: 851px) {
+      .mobile-tier-bar { display: none; }
+    }
+
+    /* Fixed floating reset-to-top button */
+    .floating-reset-btn {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 99999;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 16px;
+      border: 1px solid rgba(253, 186, 116, 0.85);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ea580c, #9a3412);
+      color: #ffffff;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 14px rgba(249, 115, 22, 0.28);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .floating-reset-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(249, 115, 22, 0.38);
+    }
+    .floating-reset-btn:active {
+      transform: scale(0.96);
+    }
+    .floating-reset-btn i {
+      font-size: 1rem;
+    }
+
+    /* Fixed floating navigation toggle */
+    .floating-nav-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 99999;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 16px;
+      border: 1px solid rgba(253, 186, 116, 0.85);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ea580c, #9a3412);
+      color: #ffffff;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 14px rgba(249, 115, 22, 0.28);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .floating-nav-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(249, 115, 22, 0.38);
+    }
+    .floating-nav-btn:active {
+      transform: scale(0.96);
+    }
+    .floating-nav-btn i {
+      font-size: 1rem;
+    }
+    @media (max-width: 550px) {
+      .floating-reset-btn {
+        top: 10px;
+        left: 10px;
+        min-height: 40px;
+        padding: 0 12px;
+        font-size: 0.72rem;
+      }
+      .floating-nav-btn {
+        top: 10px;
+        right: 10px;
+        min-height: 40px;
+        padding: 0 12px;
+        font-size: 0.72rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<button type="button" class="floating-reset-btn" id="floatingResetBtn"
+        aria-label="Show triggers" title="Trigger">
+  <i class="fas fa-layer-group" aria-hidden="true"></i>
+  <span>Trigger</span>
+</button>
+
+<button type="button" class="floating-nav-btn" id="floatingNavBtn"
+        aria-label="Show offers" title="Offer">
+  <i class="fas fa-gift" aria-hidden="true"></i>
+  <span>Offer</span>
+</button>
+
+<div class="main-container">
+  <div class="content-area">
+    <div class="hero">
+      <h1 role="button" tabindex="0" aria-label="Show offers in the center"><i class="fas fa-crown"></i> PRIME ACCESS <i class="fas fa-gem"></i></h1>
+    </div>
+
+    <div class="mobile-tier-bar" id="mobileTierBar">
+      <h3><i class="fas fa-layer-group"></i> Choose Tier</h3>
+      <div class="mobile-triggers" id="mobileTriggers"></div>
+    </div>
+
+    <div class="section-title" id="dynamicSectionTitle">
+      <i class="fas fa-layer-group"></i>
+      <h2 id="levelName">Tier 1 · Starter Pack</h2>
+      <div class="badge" id="levelBadge">3 Offers</div>
+    </div>
+    <div id="offersGrid" class="btn-grid"></div>
+
+    <div class="stats-card">
+      <div class="total-box">
+        <i class="fas fa-chart-line"></i>
+        <span>Total Clicks</span>
+        <div class="total-number" id="totalClicks">0</div>
+      </div>
+      <div class="legend">
+        <span><i class="dot"></i> Pending</span>
+        <span><i class="dot active"></i> Claimed</span>
+      </div>
+    </div>
+
+    <footer>
+      <span><i class="far fa-clock"></i> 200 Live Rewards · 67 Exclusive Tiers · Click & Collect</span>
+      <div class="reset-btn" id="resetAllBtn"><i class="fas fa-trash-alt"></i> Reset Counters</div>
+    </footer>
+  </div>
+
+  <div class="level-sidebar">
+    <h3><i class="fas fa-layer-group"></i> Choose Tier</h3>
+    <div class="triggers-grid" id="desktopTriggers"></div>
+  </div>
+</div>
+
+<script>
+  // ==================== 200 LINKS ====================
+  const ALL_LINKS = [
+    "https://auctionr.org/4/e5bd7e3fcd8ca4ea54f9c041fceced05",
+    "https://auctionr.org/4/62a25d7312d61887765985d2eaa2510d",
+    "https://auctionr.org/4/da425a7a34d4e3b2405553885467221a",
+    "https://auctionr.org/4/ee71d78b79bf6feb3ee8567f4e7235b9",
+    "https://auctionr.org/4/ede12cb9245e5bc118012660919568ce",
+    "https://auctionr.org/4/f0ed9dfacb5e2c161e9036a25c1b7ead",
+    "https://auctionr.org/4/9318bad334028014edceeb233063dd6e",
+    "https://auctionr.org/4/ae593c371a55a7d1a5cb9b721aacb7d7",
+    "https://auctionr.org/4/bfab4eeb4401bbab582d305591094cb2",
+    "https://auctionr.org/4/117bc5b5799de1cbe468ee192ed1a087",
+    "https://auctionr.org/4/946ed5ee640fef4c90b767f59c526e6b",
+    "https://auctionr.org/4/54a0e5dcf376318260b58e595337b907",
+    "https://auctionr.org/4/df9133e6d2ed5b2be5208cfef72f4e1e",
+    "https://auctionr.org/4/c5764ae083b71efc949030368a95c7f0",
+    "https://auctionr.org/4/558a54eec13ccead72f605e5e99e2349",
+    "https://auctionr.org/4/b2d45343f014f9a58b047ba75913f62a",
+    "https://auctionr.org/4/0374e45274c1a85fd3394af13e78e8b8",
+    "https://auctionr.org/4/143177327bb1754e4d4625e457c0fb16",
+    "https://auctionr.org/4/84acd06c0c42338e1c6b665ab9c841e3",
+    "https://auctionr.org/4/6935859a726f948fb41746b5cf950b85",
+    "https://auctionr.org/4/843f9dce2e199e36602a4b02b9770870",
+    "https://auctionr.org/4/c1889f997c48a3670bf2f2e204bcc7d5",
+    "https://auctionr.org/4/895e744d4cf4e5f0bd68309a462a0430",
+    "https://auctionr.org/4/17596684c1ba59dad51d5e2b5dd891a6",
+    "https://auctionr.org/4/ad4884fac50ed118dc9c7a295612f71f",
+    "https://auctionr.org/4/c97a0f88ebc94d53a8cbcb7fb75a7de2",
+    "https://auctionr.org/4/344277c8893c45d7e90d5e7a441abe0b",
+    "https://auctionr.org/4/f764bf077eadcdb5b7d418aeb878e720",
+    "https://auctionr.org/4/1491833eb9c168c27c10d87959b29f13",
+    "https://auctionr.org/4/433cd0006937856fd641843e78823ff1",
+    "https://auctionr.org/4/bf32fdf8c1e443fd8c6e0fd5bffd647f",
+    "https://auctionr.org/4/9856a2c41debee08f765c0ca4bd3c5f7",
+    "https://auctionr.org/4/b277e8a33c89dc55b5dcb4a46033b1b2",
+    "https://auctionr.org/4/984900183667dc10345ad7c551771ca7",
+    "https://auctionr.org/4/2ccdfd9d54bfc5d537e65e42c3f02668",
+    "https://auctionr.org/4/6b5f0e678ccbfe90ad2e14597869f06f",
+    "https://auctionr.org/4/58ab96cd794c39449b0668d44be39c78",
+    "https://auctionr.org/4/ee011bd86fdfbf67abb1a629e0d459e0",
+    "https://auctionr.org/4/806479b2c198dae56ba9a6cd025c2e42",
+    "https://auctionr.org/4/258d5c7e39652e33b55dbfc2f4cb8090",
+    "https://auctionr.org/4/fa072b0dbf2eb625835b7a029e2b8452",
+    "https://auctionr.org/4/c00f49306336a27d249d4d9949134439",
+    "https://auctionr.org/4/c762fc7e8ddbf541cbce183bc92ad08b",
+    "https://auctionr.org/4/8dbed1f51d16b61dddcc2ce4918e6e73",
+    "https://auctionr.org/4/0216541095496bc3b6c0846af5263db2",
+    "https://auctionr.org/4/39c3a64b09b1ee86d6dec1d226108765",
+    "https://auctionr.org/4/f7c10a61f738709f688646aa1f19e457",
+    "https://auctionr.org/4/67622e97919258bbe1e299ad693367ee",
+    "https://auctionr.org/4/b448a6b755cbbc1366943135ac67c08f",
+    "https://auctionr.org/4/296e37951d0c152003cc72e280835d10",
+    "https://auctionr.org/4/fba317f69171dd3ec6365a3e5aae5a24",
+    "https://auctionr.org/4/47385fe5afdc6b648e9565782db4bbd5",
+    "https://auctionr.org/4/8ca4c4e734f4865bab7281ec6b498143",
+    "https://auctionr.org/4/d514c4c195623f162c2dcffb6a57522f",
+    "https://auctionr.org/4/d07663773c91fa0130478d06d3b2fe79",
+    "https://auctionr.org/4/d0c02ff8de7781cea53146eceeab13bc",
+    "https://auctionr.org/4/b0265fd9b9969282d0b834436e30c369",
+    "https://auctionr.org/4/80baa76d9ebe9b27982465e5ed964216",
+    "https://auctionr.org/4/bcbdaac0fa54cee86480f0b4479f79b1",
+    "https://auctionr.org/4/460ca248401a308271bb7387db671f21",
+    "https://auctionr.org/4/055607a56feaf5790f0dcf6285dfb796",
+    "https://auctionr.org/4/6e27daf6075f285a9c7e0952f2a78e35",
+    "https://auctionr.org/4/18dda73f991433f89b8e36bae8d4b263",
+    "https://auctionr.org/4/34e91a83fa0606b8eb08960d73d04b50",
+    "https://auctionr.org/4/6652ea4556c6080d5e602587c0204156",
+    "https://auctionr.org/4/e7b8685b81d66e4030e20642b88fd1c0",
+    "https://auctionr.org/4/55905c73c217f44dd447ba19f384ad27",
+    "https://auctionr.org/4/5348e24d299ff12a21cf1a4b313a66f5",
+    "https://auctionr.org/4/6c7f686fe7c0c0936b5a7ad1c118a242",
+    "https://auctionr.org/4/04202d8756ee144047db8edd6f48857f",
+    "https://auctionr.org/4/4a56938b7b9a4afd7ed2440c5856ebc1",
+    "https://auctionr.org/4/d08a5292a5ca259dddab22400895b640",
+    "https://auctionr.org/4/a1acb28766a6ed8242037bb489114659",
+    "https://auctionr.org/4/779a13a2f83151e6a4d685b4d650e26e",
+    "https://auctionr.org/4/3f21ba5c1aaa04156088a8137285a7c6",
+    "https://auctionr.org/4/979584f938b0e4558ba3e49a4f75021b",
+    "https://auctionr.org/4/657d7f4d61e7f58fc71cc51e406a6b19",
+    "https://auctionr.org/4/88fdf7b97cf3e21a3f38855413f7a93a",
+    "https://auctionr.org/4/c0b68e4aef976c0fa337707603590f90",
+    "https://auctionr.org/4/5b6f7b709939d1a64bd7f94da91c118e",
+    "https://auctionr.org/4/782dc1ba8cd059fad55bc02dbd36640c",
+    "https://auctionr.org/4/b73b685d1a5014c945a7541759382c10",
+    "https://auctionr.org/4/08502039ca8de8f8cc0148c6e657c3d9",
+    "https://auctionr.org/4/8096aee63553826b410709304bb118de",
+    "https://auctionr.org/4/4febeefe4a998f2846c3ad652585f592",
+    "https://auctionr.org/4/7e737afefe32037554b6beee131db6e0",
+    "https://auctionr.org/4/22efdd46275078b99f28f672ea4199e6",
+    "https://auctionr.org/4/c6f9c2c1198b9553080b7cba37d28d2b",
+    "https://auctionr.org/4/da00e16c5ebf0f6584fc291f8484a324",
+    "https://auctionr.org/4/877aa40f59918faf8c705f4ec0098b54",
+    "https://auctionr.org/4/a8a5b03267aab5ae257b3573d3a9cc3e",
+    "https://auctionr.org/4/ead97ed0ab04f322d896b4f87fc369e0",
+    "https://auctionr.org/4/4406c0612204e2aa9fb340cb372565c2",
+    "https://auctionr.org/4/3539a12cab7581a9d076615ea75f6db3",
+    "https://auctionr.org/4/c0b8ac1c1c04312971df97848f09f5db",
+    "https://auctionr.org/4/417f30d734e067c695ceb4111a35bb72",
+    "https://auctionr.org/4/51a56c9b569ceb68a195647b210a4d13",
+    "https://auctionr.org/4/8e6a06418a7d7a0e87dd2dbc7159ad8e",
+    "https://auctionr.org/4/a2592a879a91ebe909077f98a9df4481",
+    "https://auctionr.org/4/8e6611e02bbb3e9704208b22f3cb7376",
+    "https://auctionr.org/4/6fc0089c94896999f2bc15ba698497aa",
+    "https://auctionr.org/4/cdf2d1adb90b36960bf22d0c17c76433",
+    "https://auctionr.org/4/2dddd34c8c0c269493477985139d2a72",
+    "https://auctionr.org/4/209a1c871f4e3cc5fa2b18ff737662ff",
+    "https://auctionr.org/4/5447b9b50797213fe20412423fbc3e68",
+    "https://auctionr.org/4/c0cdc02ae1189f72994ff38446f53d8d",
+    "https://auctionr.org/4/ad26a67fb3acc1bb613b19d46ea73a29",
+    "https://auctionr.org/4/f2ec47503e63bfe85b853f9bc7083d7d",
+    "https://auctionr.org/4/6ee6708fc5a9f28a0e67735b38ce91ba",
+    "https://auctionr.org/4/eb3af93b1ee90c8bf8df4e71f34fef41",
+    "https://auctionr.org/4/88a3a879fa82d444a8c07d74bf8728ba",
+    "https://auctionr.org/4/921baaa18c20f06d4dbdc7dc207bc0e6",
+    "https://auctionr.org/4/090ead03fd57f8bf4c4c8cc66ebcf2ef",
+    "https://auctionr.org/4/71ee53c91b75ab3e6f8d8d397ca49d5e",
+    "https://auctionr.org/4/2e63d4d09447325212778f69994be8a6",
+    "https://auctionr.org/4/3cbb1c107c0034d7379435e47f2c7e98",
+    "https://auctionr.org/4/a8b7c371b1df8120a2d33c893d6103a5",
+    "https://auctionr.org/4/f87e4ff5887b9b53ec0efc03997ce3a2",
+    "https://auctionr.org/4/5c73ddff1212ce2e3b96de4d07d0ced5",
+    "https://auctionr.org/4/d2b5bc7da967045a0262b0f702533db4",
+    "https://auctionr.org/4/4fdb799b37910490295b5196e9e65a4d",
+    "https://auctionr.org/4/acc2d9bb9f021d69ac15b2e4358a2620",
+    "https://auctionr.org/4/882306e1b6825ff68ca923cd5b334be0",
+    "https://auctionr.org/4/d13eec72dd45b4a7b9e689c77bb20150",
+    "https://auctionr.org/4/2cfa4d9d2df8bb4e233e813254224861",
+    "https://auctionr.org/4/e95996028f852ebd7f6fbbb1b30f3f00",
+    "https://auctionr.org/4/f0e1e7eca98f621420311c459bd12339",
+    "https://auctionr.org/4/ec0185d8052a3451c0f22de72c55c187",
+    "https://auctionr.org/4/22b1ed5fd27237fc99055ece8bb9c3d4",
+    "https://auctionr.org/4/d9cf1f9d88fec01eafa26bdc2e786044",
+    "https://auctionr.org/4/70d850b8f09e528e72110d7e254f92af",
+    "https://auctionr.org/4/d77332bdddccc6dea3de08e2c862117e",
+    "https://auctionr.org/4/060c1cb6e4c458d813c9dc6cd091c846",
+    "https://auctionr.org/4/3822f550432f5795a9f0c47b0ec71c06",
+    "https://auctionr.org/4/d94e5db9e0e764b33232b6cfdcc670c0",
+    "https://auctionr.org/4/4b2d4d5827784a5b3455dd3552b52a20",
+    "https://auctionr.org/4/79ed46e6f899639f7f8a1b6e633ff17e",
+    "https://auctionr.org/4/93b60484ebf77d633a78a4533aebdf1d",
+    "https://auctionr.org/4/8148cc3193d5c62f23b8b314972a1563",
+    "https://auctionr.org/4/76c71928bd1154def5f3b301e6f909a1",
+    "https://auctionr.org/4/504ecc572e26ed12e9fd94e2fc06055b",
+    "https://auctionr.org/4/25e7cc795350131f7331b3e8c0d87442",
+    "https://auctionr.org/4/7d06f11d97b3799c823831589f3cffb8",
+    "https://auctionr.org/4/938b8d0aa581319b73e07d4ecb589759",
+    "https://auctionr.org/4/e7c29df1a2ffd9c944eb6c1c4e23db59",
+    "https://auctionr.org/4/c78fb7cb167392dc6a1dcc15cca1550b",
+    "https://auctionr.org/4/7c1121d545e1ca712f947c47b217f37d",
+    "https://auctionr.org/4/1d6a5dd62bcb00cc808329cb5e35b9eb",
+    "https://auctionr.org/4/8c85b48df4f7c33ee3a3a2a1284afbc3",
+    "https://auctionr.org/4/44112007971c6cc71f97cf7f72e559db",
+    "https://auctionr.org/4/322b84e59a87c621b752b325e5772dff",
+    "https://auctionr.org/4/cdca3a549d954e928e0d6aa672dc1213",
+    "https://auctionr.org/4/a1b50a611469d56f976a01aaf5a28504",
+    "https://auctionr.org/4/c934ad8eb03e4280e34d2d54d12a2f99",
+    "https://auctionr.org/4/1c30ade10dabec5c7f86367d1eaf1e92",
+    "https://auctionr.org/4/fda1397a9f79924980528ecc7617ab6f",
+    "https://auctionr.org/4/c9c43901fb3a9c25f81ece1276a2f21e",
+    "https://auctionr.org/4/c6b077e52648fccdcdccd113c0e73f59",
+    "https://auctionr.org/4/1c2b5203257fac10005efed811c77de5",
+    "https://auctionr.org/4/c522f44b31c02690bd0b3b9a36e58a3e",
+    "https://auctionr.org/4/eb951f195cee94f127d8d65273fc6f01",
+    "https://auctionr.org/4/198742d63c566a79a50ba25812431731",
+    "https://auctionr.org/4/0cb74fedc899464ad0afa4548e52fbca",
+    "https://auctionr.org/4/6e1c9df585cac62dc70a998610e89d39",
+    "https://auctionr.org/4/8b49e4be52d771933ebee51bab6f28d7",
+    "https://auctionr.org/4/86a46a4466e02d14ba34c88f613d2b84",
+    "https://auctionr.org/4/ee546271fd48b972665f431688019a66",
+    "https://auctionr.org/4/20a140c0c770f29be09fd634d0fd8603",
+    "https://auctionr.org/4/77b15840a9b77f5cc762a1f45d38e163",
+    "https://auctionr.org/4/690e845d0390b13651b51a7ec67cf7f3",
+    "https://auctionr.org/4/d42ebb8650709eb49f56ab109526c938",
+    "https://auctionr.org/4/ea9f8670533e8dff5411fb212b9045eb",
+    "https://auctionr.org/4/d64ba71107c259f33e29319b9d48865a",
+    "https://auctionr.org/4/9857908dd7ca5203a43ab9cd93f2690c",
+    "https://auctionr.org/4/fc8021f91051b91118b15a551ec86207",
+    "https://auctionr.org/4/3f48b39bcdf83c9e79d9c4953e73babd",
+    "https://auctionr.org/4/749008ea3488697c654789b4449241b0",
+    "https://auctionr.org/4/9e826014f23f244aac0ce32abe60a3a5",
+    "https://auctionr.org/4/3453c0ad8c8a63784c388616b3368643",
+    "https://auctionr.org/4/dc256d94af19963c592d83351923f0c6",
+    "https://auctionr.org/4/7e8ab95dbabd8508d744d6fe0e2ca6e7",
+    "https://auctionr.org/4/c475237b684e6b6806b33706c9cabfc6",
+    "https://auctionr.org/4/aa0808dcf576448b065a63d45b148010",
+    "https://auctionr.org/4/5d0ebc3845da93fd486c8d381497ade9",
+    "https://auctionr.org/4/de43c2a5b1190b993be93bf28184a881",
+    "https://auctionr.org/4/42ee5d7e4e9d952d892cc71dae179d7d",
+    "https://auctionr.org/4/bfdceba59ba0e0e49f31c67061b59275",
+    "https://auctionr.org/4/83002699001a6d883ea52927a9e958ce",
+    "https://auctionr.org/4/d2924e24d34d7c2ee990db1cd7f90ca4",
+    "https://auctionr.org/4/6eb36f4e57005169a75a2b481fbfda96",
+    "https://auctionr.org/4/5756d02498c679d49b0eed709f1f206d",
+    "https://auctionr.org/4/1dd3ffbbca5b6d3bbc12ab1dfb543ac5",
+    "https://auctionr.org/4/45c4473a629d213e1fc1dab47738c437",
+    "https://auctionr.org/4/69150238eaa83bd62d3efdb819ca463b",
+    "https://auctionr.org/4/c35f84c09c01a7bb41f223295a109870",
+    "https://auctionr.org/4/3cd6270dc25325733fef4453bc4481ed",
+    "https://auctionr.org/4/5a24d433898274932b1073cad055372b",
+    "https://auctionr.org/4/148462e0a0323c7cb6ca624a2d4b4f23",
+    "https://auctionr.org/4/e15023366bd494521adf77018389b887",
+    "https://auctionr.org/4/b8051513a3d41792048d64ff80ce0a43"
+  ];
+
+  // ========== USER-FRIENDLY & AD-COMPLIANT OFFER NAMES ==========
+  const OFFER_NAMES = [
+    "📱 Light Mobile Bonus",
+    "🔔 Soft Flash Alert",
+    "🌌 Starry Night Gift",
+    "🎲 Simple Dice Reward",
+    "🎁 Simple Bonus Pack",
+    "⚡ Quick Access Pass",
+    "🦋 Butterfly Bonus",
+    "🏖️ Beach Day Bundle",
+    "🎆 Firework Surprise Pack",
+    "🎠 Carousel Bonus Spin",
+    "🎯 Clear Bonus Target",
+    "🔑 Gentle Vault Key",
+    "🍂 Autumn Bonus Drop",
+    "🕶️ Quiet Stealth Perk",
+    "🌈 Colorful Daily Gift",
+    "🚀 Smooth Boost Voucher",
+    "⚙️ Simple Utility Perk",
+    "🎢 Coaster Perk Pass",
+    "💡 Bright Daily Deal",
+    "🧭 Kind Navigator Bonus",
+    "🌸 Floral Reward Bundle",
+    "🃏 Gentle Wild Card",
+    "🌟 Daily Glow Reward",
+    "🏆 Friendly Milestone",
+    "❄️ Winter Perk Pack",
+    "📀 Basic Digital Pack",
+    "🧩 Friendly Mystery Tile",
+    "🌐 Gentle Web Access",
+    "🎈 Soft Celebration Pack",
+    "🌿 Pure Lucky Clover",
+    "🍀 Lucky Spot Token",
+    "💎 Easy Reward Gem",
+    "🕹️ Casual Gamer Perk",
+    "🛡️ Cozy Secure Plus",
+    "🎪 Carnival Reward Ticket",
+    "📸 Easy Snapshot",
+    "🌻 Sunflower Gift Pack",
+    "☀️ Summer Surprise Deal",
+    "🎧 Calm Audio Reward",
+    "🎡 Ferris Wheel Token",
+    "🏕️ Campfire Bonus Kit",
+    "🔥 Warm Welcome Pack",
+    "🌊 Calm Wave Voucher",
+    "🐝 Busy Bee Perk",
+    "🎵 Peaceful Sound Pack",
+    "🌙 Night Owl Reward",
+    "⛰️ Mountain View Reward",
+    "📚 Warm Insider Pass",
+    "⭐ Pure Bonus Token",
+    "🎨 Kind Creator Kit",
+    "☀️ Summer Surprise Deal",
+    "🛡️ Cozy Secure Plus",
+    "🎨 Kind Creator Kit",
+    "🎡 Ferris Wheel Token",
+    "🎡 Ferris Wheel Token",
+    "🕹️ Casual Gamer Perk",
+    "🎁 Simple Bonus Pack",
+    "🌈 Colorful Daily Gift",
+    "🌟 Daily Glow Reward",
+    "📸 Easy Snapshot",
+    "🎈 Soft Celebration Pack",
+    "🎨 Kind Creator Kit",
+    "⚙️ Simple Utility Perk",
+    "📸 Easy Snapshot",
+    "🌊 Calm Wave Voucher",
+    "🔥 Warm Welcome Pack",
+    "🐝 Busy Bee Perk",
+    "🎁 Simple Bonus Pack",
+    "🧩 Friendly Mystery Tile",
+    "🎢 Coaster Perk Pass",
+    "📚 Warm Insider Pass",
+    "🚀 Smooth Boost Voucher",
+    "🎨 Kind Creator Kit",
+    "📱 Light Mobile Bonus",
+    "🎵 Peaceful Sound Pack",
+    "🧭 Kind Navigator Bonus",
+    "🎆 Firework Surprise Pack",
+    "🎲 Simple Dice Reward",
+    "🎢 Coaster Perk Pass",
+    "🎪 Carnival Reward Ticket",
+    "🎈 Soft Celebration Pack",
+    "🏆 Friendly Milestone",
+    "🎵 Peaceful Sound Pack",
+    "🌟 Daily Glow Reward",
+    "🍂 Autumn Bonus Drop",
+    "🔔 Soft Flash Alert",
+    "📀 Basic Digital Pack",
+    "🌿 Pure Lucky Clover",
+    "🎆 Firework Surprise Pack",
+    "📚 Warm Insider Pass",
+    "🌐 Gentle Web Access",
+    "📱 Light Mobile Bonus",
+    "🛡️ Cozy Secure Plus",
+    "🌸 Floral Reward Bundle",
+    "🌈 Colorful Daily Gift",
+    "🐝 Busy Bee Perk",
+    "🌿 Pure Lucky Clover",
+    "🌸 Floral Reward Bundle",
+    "🌙 Night Owl Reward",
+    "🌐 Gentle Web Access",
+    "⚡ Quick Access Pass",
+    "🎡 Ferris Wheel Token",
+    "📀 Basic Digital Pack",
+    "🌈 Colorful Daily Gift",
+    "❄️ Winter Perk Pack",
+    "🌌 Starry Night Gift",
+    "🐝 Busy Bee Perk",
+    "🃏 Gentle Wild Card",
+    "⚙️ Simple Utility Perk",
+    "🎁 Simple Bonus Pack",
+    "🛡️ Cozy Secure Plus",
+    "🚀 Smooth Boost Voucher",
+    "🌌 Starry Night Gift",
+    "🌻 Sunflower Gift Pack",
+    "📚 Warm Insider Pass",
+    "🌙 Night Owl Reward",
+    "🎆 Firework Surprise Pack",
+    "🎈 Soft Celebration Pack",
+    "🌐 Gentle Web Access",
+    "📀 Basic Digital Pack",
+    "📸 Easy Snapshot",
+    "🎲 Simple Dice Reward",
+    "🎢 Coaster Perk Pass",
+    "🎯 Clear Bonus Target",
+    "🌿 Pure Lucky Clover",
+    "🌌 Starry Night Gift",
+    "🚀 Smooth Boost Voucher",
+    "🌌 Starry Night Gift",
+    "🍀 Lucky Spot Token",
+    "🔑 Gentle Vault Key",
+    "☀️ Summer Surprise Deal",
+    "🎡 Ferris Wheel Token",
+    "🦋 Butterfly Bonus",
+    "📀 Basic Digital Pack",
+    "💡 Bright Daily Deal",
+    "🌙 Night Owl Reward",
+    "📚 Warm Insider Pass",
+    "🔥 Warm Welcome Pack",
+    "🎠 Carousel Bonus Spin",
+    "🌊 Calm Wave Voucher",
+    "📸 Easy Snapshot",
+    "🔥 Warm Welcome Pack",
+    "🎆 Firework Surprise Pack",
+    "🎠 Carousel Bonus Spin",
+    "💎 Easy Reward Gem",
+    "☀️ Summer Surprise Deal",
+    "🌿 Pure Lucky Clover",
+    "💎 Easy Reward Gem",
+    "🐝 Busy Bee Perk",
+    "💡 Bright Daily Deal",
+    "🎁 Simple Bonus Pack",
+    "🎪 Carnival Reward Ticket",
+    "🕶️ Quiet Stealth Perk",
+    "🎲 Simple Dice Reward",
+    "🎧 Calm Audio Reward",
+    "📚 Warm Insider Pass",
+    "💡 Bright Daily Deal",
+    "📀 Basic Digital Pack",
+    "🏆 Friendly Milestone",
+    "🏆 Friendly Milestone",
+    "🌟 Daily Glow Reward",
+    "🌌 Starry Night Gift",
+    "🕹️ Casual Gamer Perk",
+    "⚡ Quick Access Pass",
+    "❄️ Winter Perk Pack",
+    "☀️ Summer Surprise Deal",
+    "🎆 Firework Surprise Pack",
+    "🚀 Smooth Boost Voucher",
+    "⚡ Quick Access Pass",
+    "🚀 Smooth Boost Voucher",
+    "⛰️ Mountain View Reward",
+    "🔔 Soft Flash Alert",
+    "🎧 Calm Audio Reward",
+    "🎆 Firework Surprise Pack",
+    "🌻 Sunflower Gift Pack",
+    "🌿 Pure Lucky Clover",
+    "🎯 Clear Bonus Target",
+    "🍀 Lucky Spot Token",
+    "🎁 Simple Bonus Pack",
+    "⛰️ Mountain View Reward",
+    "🎈 Soft Celebration Pack",
+    "🚀 Smooth Boost Voucher",
+    "🍂 Autumn Bonus Drop",
+    "📚 Warm Insider Pass",
+    "🎆 Firework Surprise Pack",
+    "🧩 Friendly Mystery Tile",
+    "🌐 Gentle Web Access",
+    "⭐ Pure Bonus Token",
+    "🦋 Butterfly Bonus",
+    "🌻 Sunflower Gift Pack",
+    "⛰️ Mountain View Reward",
+    "🧭 Kind Navigator Bonus",
+    "🧩 Friendly Mystery Tile",
+    "🎲 Simple Dice Reward",
+    "🧭 Kind Navigator Bonus",
+    "🌙 Night Owl Reward",
+    "🎈 Soft Celebration Pack",
+    "💡 Bright Daily Deal",
+    "🎡 Ferris Wheel Token",
+    "🧩 Friendly Mystery Tile"
+  ];
+
+  // Matching icons for each offer
+  const OFFER_ICONS = [
+    "music",
+    "coffee",
+    "sunglasses",
+    "moon",
+    "bullseye",
+    "snowflake",
+    "globe",
+    "cocktail",
+    "palette",
+    "cloud",
+    "apple-alt",
+    "bolt",
+    "crown",
+    "star-of-life",
+    "database",
+    "gift",
+    "compass",
+    "dice-d6",
+    "puzzle-piece",
+    "leaf",
+    "sun",
+    "trophy",
+    "leaf",
+    "book",
+    "seedling",
+    "shield-alt",
+    "gamepad",
+    "star",
+    "rocket",
+    "key",
+    "gem",
+    "pizza-slice",
+    "camera",
+    "cookie",
+    "pepper-hot",
+    "balloon",
+    "lightbulb",
+    "hamburger",
+    "umbrella",
+    "bell",
+    "mobile-alt",
+    "carrot",
+    "headphones",
+    "tree",
+    "fire",
+    "rainbow",
+    "wine-glass",
+    "ice-cream",
+    "cogs",
+    "beer",
+    "cloud",
+    "lightbulb",
+    "database",
+    "globe",
+    "headphones",
+    "database",
+    "hamburger",
+    "sun",
+    "beer",
+    "cookie",
+    "cogs",
+    "cocktail",
+    "ice-cream",
+    "coffee",
+    "compass",
+    "carrot",
+    "cocktail",
+    "dice-d6",
+    "shield-alt",
+    "bullseye",
+    "cogs",
+    "headphones",
+    "leaf",
+    "trophy",
+    "globe",
+    "apple-alt",
+    "snowflake",
+    "leaf",
+    "moon",
+    "star-of-life",
+    "cookie",
+    "pepper-hot",
+    "gem",
+    "leaf",
+    "key",
+    "palette",
+    "pizza-slice",
+    "headphones",
+    "balloon",
+    "sun",
+    "balloon",
+    "cookie",
+    "globe",
+    "seedling",
+    "book",
+    "bullseye",
+    "ice-cream",
+    "tree",
+    "bullseye",
+    "gamepad",
+    "cocktail",
+    "cogs",
+    "snowflake",
+    "cookie",
+    "rocket",
+    "carrot",
+    "key",
+    "pizza-slice",
+    "pizza-slice",
+    "cogs",
+    "key",
+    "music",
+    "sunglasses",
+    "apple-alt",
+    "umbrella",
+    "book",
+    "lightbulb",
+    "camera",
+    "key",
+    "shield-alt",
+    "carrot",
+    "coffee",
+    "dice-d6",
+    "gift",
+    "music",
+    "snowflake",
+    "cocktail",
+    "crown",
+    "puzzle-piece",
+    "snowflake",
+    "globe",
+    "palette",
+    "apple-alt",
+    "pepper-hot",
+    "gift",
+    "cloud",
+    "leaf",
+    "coffee",
+    "sun",
+    "database",
+    "rainbow",
+    "bullseye",
+    "umbrella",
+    "ice-cream",
+    "palette",
+    "dice-d6",
+    "bell",
+    "key",
+    "carrot",
+    "headphones",
+    "balloon",
+    "leaf",
+    "bolt",
+    "leaf",
+    "gamepad",
+    "ice-cream",
+    "wine-glass",
+    "globe",
+    "ice-cream",
+    "umbrella",
+    "compass",
+    "lightbulb",
+    "cookie",
+    "fire",
+    "mobile-alt",
+    "star",
+    "beer",
+    "rocket",
+    "umbrella",
+    "headphones",
+    "cogs",
+    "coffee",
+    "moon",
+    "pepper-hot",
+    "hamburger",
+    "pepper-hot",
+    "palette",
+    "sun",
+    "leaf",
+    "shield-alt",
+    "database",
+    "coffee",
+    "pepper-hot",
+    "coffee",
+    "fire",
+    "key",
+    "crown",
+    "palette",
+    "key",
+    "sunglasses",
+    "compass",
+    "pepper-hot",
+    "cookie",
+    "mobile-alt",
+    "cogs",
+    "globe",
+    "palette",
+    "umbrella",
+    "mobile-alt",
+    "key"
+  ];
+
+  // Shuffle array utility (Fisher-Yates) for unique order per user
+  function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  // Get persistent shuffled order for this user
+  function getShuffledIndices() {
+    const ORDER_KEY = "vaultShuffledOrderV3";
+    const saved = localStorage.getItem(ORDER_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed.length === 200) return parsed;
+    }
+    const indices = Array.from({ length: 200 }, (_, i) => i);
+    shuffleArray(indices);
+    localStorage.setItem(ORDER_KEY, JSON.stringify(indices));
+    return indices;
+  }
+
+  const shuffledOrder = getShuffledIndices();
+
+  // Build tier offers using shuffled order (3 per tier)
+  const TIER_OFFERS = {};
+  for (let tier = 1; tier <= 67; tier++) {
+    TIER_OFFERS[tier] = [];
+    for (let j = 0; j < 3; j++) {
+      const globalIdx = shuffledOrder[(tier - 1) * 3 + j];
+      if (globalIdx === undefined) continue;
+      TIER_OFFERS[tier].push({
+        name: OFFER_NAMES[globalIdx % OFFER_NAMES.length],
+        icon: OFFER_ICONS[globalIdx % OFFER_ICONS.length],
+        link: ALL_LINKS[globalIdx],
+        originalIndex: globalIdx
+      });
+    }
+  }
+
+  const TOTAL_OFFERS = 200;
+  let clickCounts = new Array(TOTAL_OFFERS).fill(0);
+  let claimedStatus = new Array(TOTAL_OFFERS).fill(false);
+  const STORAGE_KEY = "vaultClicksV3";
+  const CLAIMED_KEY = "vaultClaimedV3";
+
+  function loadCounts() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        let arr = JSON.parse(saved);
+        if (arr.length === TOTAL_OFFERS) clickCounts = arr;
+      } catch(e) {}
+    }
+    const savedClaimed = localStorage.getItem(CLAIMED_KEY);
+    if (savedClaimed) {
+      try {
+        let arr = JSON.parse(savedClaimed);
+        if (arr.length === TOTAL_OFFERS) claimedStatus = arr;
+      } catch(e) {}
+    }
+  }
+  function saveCounts() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(clickCounts));
+    localStorage.setItem(CLAIMED_KEY, JSON.stringify(claimedStatus));
+  }
+  function updateTotalDisplay() {
+    const total = clickCounts.reduce((a,b)=>a+b,0);
+    document.getElementById("totalClicks").innerText = total;
+  }
+
+  let currentTier = 1;
+
+  function renderCurrentTier() {
+    const grid = document.getElementById("offersGrid");
+    grid.innerHTML = "";
+    const offers = TIER_OFFERS[currentTier];
+    if (!offers) return;
+    const tierNames = ["Starter Pack", "Bronze Tier", "Silver Tier", "Gold Tier", "Platinum Tier", "Emerald Tier", "Ruby Tier", "Sapphire Tier", "Diamond Tier", "Ultimate Vault"];
+    const levelTitle = document.getElementById("levelName");
+    const levelBadge = document.getElementById("levelBadge");
+    levelTitle.innerText = `Tier ${currentTier} · ${tierNames[currentTier-1] || "Tier " + currentTier}`;
+    levelBadge.innerText = offers.length + " Offers";
+
+    offers.forEach((offer) => {
+      const globalIdx = offer.originalIndex;
+      const count = clickCounts[globalIdx];
+      const isClaimed = claimedStatus[globalIdx];
+      const hasClick = count > 0;
+
+      const btn = document.createElement("a");
+      if (!isClaimed) {
+        btn.href = offer.link;
+        btn.target = "_blank";
+        btn.rel = "noopener noreferrer";
+      } else {
+        btn.href = "javascript:void(0);";
+      }
+      btn.className = `offer-btn ${hasClick ? "clicked" : ""} ${isClaimed ? "disabled" : ""}`;
+      btn.setAttribute("data-global", globalIdx);
+
+      btn.innerHTML = `<div class="btn-left"><i class="fas fa-${offer.icon}"></i><span>${offer.name}</span></div><div class="click-count">${count}</div>`;
+
+      if (!isClaimed) {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (claimedStatus[globalIdx]) return false;
+
+          claimedStatus[globalIdx] = true;
+          clickCounts[globalIdx] += 1;
+          saveCounts();
+          updateTotalDisplay();
+          renderCurrentTier();
+
+          window.open(offer.link, "_blank");
+          return false;
+        });
+      } else {
+        btn.style.cursor = "not-allowed";
+        btn.onclick = (e) => { e.preventDefault(); return false; };
+      }
+
+      grid.appendChild(btn);
+    });
+  }
+
+  function setActiveTier(tier) {
+    currentTier = tier;
+    document.querySelectorAll(".level-btn").forEach(btn => {
+      if (parseInt(btn.getAttribute("data-level")) === tier) btn.classList.add("active");
+      else btn.classList.remove("active");
+    });
+    document.querySelectorAll(".mobile-tier-btn").forEach(btn => {
+      if (parseInt(btn.getAttribute("data-level")) === tier) btn.classList.add("active");
+      else btn.classList.remove("active");
+    });
+    renderCurrentTier();
+  }
+
+  function resetCounters() {
+    for (let i = 0; i < TOTAL_OFFERS; i++) {
+      clickCounts[i] = 0;
+      claimedStatus[i] = false;
+    }
+    saveCounts();
+    updateTotalDisplay();
+    renderCurrentTier();
+  }
+
+  function buildTriggers() {
+    const desktopContainer = document.getElementById("desktopTriggers");
+    const mobileContainer = document.getElementById("mobileTriggers");
+    desktopContainer.innerHTML = "";
+    mobileContainer.innerHTML = "";
+    for (let i = 1; i <= 67; i++) {
+      const dBtn = document.createElement("div");
+      dBtn.className = "level-btn";
+      dBtn.setAttribute("data-level", i);
+      dBtn.innerHTML = `<i class="fas fa-tag"></i> ${i}`;
+      dBtn.addEventListener("click", () => setActiveTier(i));
+      desktopContainer.appendChild(dBtn);
+      const mBtn = document.createElement("div");
+      mBtn.className = "mobile-tier-btn";
+      mBtn.setAttribute("data-level", i);
+      mBtn.innerHTML = `<i class="fas fa-tag"></i> ${i}`;
+      mBtn.addEventListener("click", () => setActiveTier(i));
+      mobileContainer.appendChild(mBtn);
+    }
+  }
+
+  // Clicking the headline on desktop or mobile smoothly centers the three offer buttons.
+  const headlineButton = document.querySelector(".hero h1");
+  function focusOffersFromHeadline() {
+    document.getElementById("offersGrid").scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }
+  headlineButton.addEventListener("click", focusOffersFromHeadline);
+  headlineButton.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      focusOffersFromHeadline();
+    }
+  });
+
+  // The left floating Trigger button always centers the trigger options.
+  // It does not change the selected tier or any offer/click data.
+  document.getElementById("floatingResetBtn").addEventListener("click", () => {
+    const triggerArea = window.matchMedia("(max-width: 850px)").matches
+      ? document.getElementById("mobileTierBar")
+      : document.querySelector(".level-sidebar");
+
+    triggerArea.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  });
+
+  // The right floating Offer button always centers the three offer buttons.
+  // It does not toggle to another action or change any offer/click data.
+  document.getElementById("floatingNavBtn").addEventListener("click", () => {
+    document.getElementById("offersGrid").scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  });
+
+  document.getElementById("resetAllBtn").addEventListener("click", resetCounters);
+  loadCounts();
+  buildTriggers();
+  setActiveTier(1);
+  updateTotalDisplay();
+</script>
+</body>
+</html>
